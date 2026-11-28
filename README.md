@@ -97,26 +97,26 @@ When you're ready to connect real accounts, run `ray link`.
 ray setup
 ```
 
-The setup wizard offers two modes:
-
-### Pro (quick setup)
-
-We handle the API keys. Your data stays local. $10/mo.
+Ray is free and open source. You bring your own AI and banking credentials, and everything stays on your machine.
 
 1. Enter your name
-2. Get a Ray API key (opens Stripe checkout)
-3. Link your accounts — checking, savings, credit cards, investments, loans, mortgage
-4. Done — daily sync auto-scheduled at 6am
+2. Pick your AI provider — Anthropic, OpenAI, Ollama (local), or any OpenAI-compatible endpoint
+3. Enter your API key and pick a model
+4. Enter your banking credentials — Plaid for 🇺🇸/🇨🇦 ([get free keys](https://dashboard.plaid.com/signup)), Bridge for 🇪🇺 Europe ([get free keys](https://dashboard.bridgeapi.io/signup)), or both
+5. Link your accounts — checking, savings, credit cards, investments, loans, mortgage
+6. Done
 
-### Bring your own keys
+### Coming from Ray Pro (hosted)?
 
-Bring your own AI and banking credentials. Free forever.
+The hosted version of Ray (Ray Pro) was retired on November 17, 2026, and its backend has been shut down. Update and switch to your own keys:
 
-1. Pick your AI provider — Anthropic, OpenAI, Ollama (local), or any OpenAI-compatible endpoint
-2. Enter your API key and pick a model
-3. Enter your banking credentials — Plaid for 🇺🇸/🇨🇦 ([get free keys](https://dashboard.plaid.com/signup)), Bridge for 🇪🇺 Europe ([get free keys](https://dashboard.bridgeapi.io/signup)), or both
-4. Link your accounts — checking, savings, credit cards, investments, loans, mortgage
-5. Done
+```bash
+npm install -g ray-finance@latest
+ray setup   # enter your own AI key and Plaid or Bridge credentials
+ray link    # re-link your banks with your own credentials
+```
+
+Your local data in `~/.ray` is untouched, so your history, goals, and memory carry over. Banks that were linked through the hosted service can't sync with your own credentials, so link them again with `ray link`. Once the new link is working, you can remove the stale entries with `ray remove`. Run `ray export` first if you want a backup.
 
 **Plaid OAuth banks (Chase, Capital One, etc.)** redirect through their bank's site, so you must:
 - Set `PLAID_REDIRECT_URI=http://localhost:9876/oauth-return` (use your `RAY_PORT` if you changed it).
@@ -151,7 +151,6 @@ Run `ray --help` to see all available commands.
 | `ray export [path]` | Export data to a backup file |
 | `ray import <path>` | Restore from a backup file |
 | `ray import-apple <path>` | Import Apple Card transactions from an Apple CSV export |
-| `ray billing` | Manage your Ray subscription (managed mode only) |
 | `ray update` | Update Ray to the latest version |
 | `ray doctor` | Check system health |
 
@@ -232,7 +231,6 @@ BRIDGE_CLIENT_SECRET=       # Bridge client secret
 BRIDGE_DEFAULT_EXTERNAL_USER_ID= # Optional: reuse an existing Bridge external_user_id
 DB_ENCRYPTION_KEY=          # Database encryption key
 PLAID_TOKEN_SECRET=         # Key for encrypting stored Plaid/Bridge tokens
-RAY_API_KEY=                # Ray API key (managed mode, replaces the above)
 ```
 
 ## Roadmap

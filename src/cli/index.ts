@@ -9,8 +9,9 @@ if (isDemoMode) {
 }
 
 import { Command } from "commander";
+import chalk from "chalk";
 import { createRequire } from "module";
-import { canLinkAnyProvider, config, isConfigured, useManaged, RAY_PROXY_BASE } from "../config.js";
+import { canLinkAnyProvider, config, isConfigured, isLegacyManagedConfig } from "../config.js";
 import { helpScreen } from "./format.js";
 
 // Override config for demo mode (demo DB is unencrypted)
@@ -31,7 +32,7 @@ program
   .addHelpCommand(false)
   .action(async () => {
     if (!isConfigured()) {
-      console.log("Ray is not configured yet. Running setup...\n");
+      if (!isLegacyManagedConfig()) console.log("Ray is not configured yet. Running setup...\n");
       const { runSetup } = await import("./setup.js");
       await runSetup();
       return;
@@ -39,6 +40,24 @@ program
     const { startChat } = await import("./chat.js");
     await startChat();
   });
+
+// Anyone still configured for the retired hosted service gets pointed at `ray setup`.
+// Commands that need an AI model or bank access are blocked; local-only commands keep working.
+const SKIP_RETIRED_NOTICE = new Set(["update", "demo", "billing"]);
+const NETWORK_COMMANDS = new Set(["sync", "link"]);
+const FULL_NOTICE_COMMANDS = new Set(["ray", "setup", "doctor", ...NETWORK_COMMANDS]);
+
+program.hook("preAction", async (_thisCommand, actionCommand) => {
+  const name = actionCommand.name();
+  if (isDemoMode || !isLegacyManagedConfig() || SKIP_RETIRED_NOTICE.has(name)) return;
+  if (!FULL_NOTICE_COMMANDS.has(name)) {
+    console.log(chalk.yellow("Note: hosted Ray was retired. Run `ray setup` to switch to your own keys.\n"));
+    return;
+  }
+  const { managedRetiredNotice } = await import("./managed-retired.js");
+  console.log(managedRetiredNotice());
+  if (NETWORK_COMMANDS.has(name)) process.exit(1);
+});
 
 program
   .command("setup")
@@ -63,7 +82,7 @@ program
   .action(async () => {
     ensureConfigured();
     if (!canLinkAnyProvider()) {
-      console.error("No banking provider is configured. Run 'ray setup' to add Plaid and/or Bridge credentials, or use a Ray API key for managed Plaid.");
+      console.error("No banking provider is configured. Run 'ray setup' to add your Plaid and/or Bridge credentials.");
       process.exit(1);
     }
     const { runLink } = await import("./commands.js");
@@ -221,41 +240,10 @@ program
   });
 
 program
-  .command("billing")
-  .description("Manage your Ray subscription")
-  .action(async () => {
-    ensureConfigured();
-    if (!useManaged()) {
-      console.log("You're using your own keys. No subscription to manage.");
-      return;
-    }
-    const open = (await import("open")).default;
-    console.log("Opening billing portal...");
-    try {
-      const resp = await fetch(`${RAY_PROXY_BASE}/stripe/portal`, {
-        method: "POST",
-        headers: {
-          "content-type": "application/json",
-          "Authorization": `Bearer ${config.rayApiKey}`,
-        },
-      });
-      if (!resp.ok) {
-        const text = await resp.text().catch(() => "");
-        const msg = (() => { try { return JSON.parse(text).error; } catch { return text; } })();
-        console.error(`Could not open billing portal (${resp.status}): ${msg || "unknown error"}`);
-        return;
-      }
-      const { url } = await resp.json() as { url: string };
-      // Only open URLs from trusted domains
-      const parsed = new URL(url);
-      if (!parsed.hostname.endsWith("stripe.com") && !parsed.hostname.endsWith("rayfinance.app")) {
-        console.error("Unexpected billing URL.");
-      } else {
-        await open(url);
-      }
-    } catch (err) {
-      console.error("Could not open billing portal:", (err as Error).message);
-    }
+  .command("billing", { hidden: true })
+  .description("Retired: the hosted Ray subscription no longer exists")
+  .action(() => {
+    console.log("The hosted version of Ray was retired. There is no subscription to manage; Ray runs on your own keys.");
   });
 
 program
@@ -286,7 +274,7 @@ program
 
 function ensureConfigured(): void {
   if (isDemoMode) return;
-  if (!isConfigured()) {
+  if (!isConfigured() && !isLegacyManagedConfig()) {
     console.error("Ray is not configured. Run 'ray setup' first.");
     process.exit(1);
   }
@@ -313,7 +301,6 @@ program.configureHelp({
     { name: "export", desc: "Export data to a backup file" },
     { name: "import", desc: "Restore data from a backup file" },
     { name: "import-apple", desc: "Import Apple Card transactions from a CSV export" },
-    { name: "billing", desc: "Manage your Ray subscription" },
     { name: "update", desc: "Update Ray to the latest version" },
     { name: "doctor", desc: "Check system health" },
     { name: "demo", desc: "Seed a demo database with fake data" },

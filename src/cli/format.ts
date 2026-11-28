@@ -37,7 +37,7 @@ export function formatCount(n: number): string {
 
 const ERROR_MAP: Record<string, { msg: string; action: string }> = {
   "401": { msg: "Invalid API key.", action: "Run `ray setup` to reconfigure your credentials." },
-  "403": { msg: "API key rejected.", action: "Run `ray billing` to check status, or `ray setup` to reconfigure." },
+  "403": { msg: "API key rejected.", action: "Run `ray setup` to reconfigure your credentials." },
   "429": { msg: "Rate limited.", action: "Wait a moment and try again." },
   network: { msg: "Could not reach the server.", action: "Check your internet connection." },
   plaid: { msg: "Bank connection issue.", action: "Run `ray link` to reconnect." },

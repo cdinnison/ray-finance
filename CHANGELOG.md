@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.6.0
+
+Ray Pro, the hosted managed mode, was shut down on November 17, 2026 and its backend (`api.rayfinance.app`) is gone. Ray is now free, open source, and bring-your-own-keys only.
+
+### Removed
+- **Managed mode / Ray Pro.** `ray setup` no longer offers "Quick setup", the Stripe checkout flow, or the Ray API key prompt. Nothing in the CLI calls `api.rayfinance.app` anymore (AI, Plaid, and billing proxy calls are gone).
+- `ray billing` no longer opens a billing portal. It remains as a hidden command that explains the hosted service was retired.
+- `RAY_API_KEY` is no longer used to route AI or Plaid traffic. It is only read to detect configs that still point at the hosted service.
+
+### Changed
+- `ray setup` goes straight to the bring-your-own-keys flow (AI provider, then Plaid and/or Bridge).
+- If your config still points at the hosted service, Ray now explains how to switch instead of failing with network errors. `ray sync` and `ray link` stop with instructions, `ray` and `ray setup` show them before setup, `ray doctor` reports the problem, and local-only commands such as `ray status` keep working with a one-line reminder.
+- README and docs now describe only the self-hosted setup, and add a short "Coming from Ray Pro" migration guide.
+
+### Migrating from Ray Pro
+1. `npm install -g ray-finance@latest`
+2. `ray setup` and enter your own AI key plus Plaid (US/Canada) or Bridge (Europe) credentials.
+3. `ray link` to re-link your banks. Accounts linked through the hosted service can't sync with your own credentials; after relinking, remove the stale entries with `ray remove`.
+
+Your local data in `~/.ray` is not touched.
+
 ## 0.5.0
 
 ### Added

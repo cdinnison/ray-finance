@@ -17,10 +17,10 @@ export const plaidProvider: InstitutionProvider = {
   key: "plaid",
   displayName: "Plaid",
   isConfigured(): boolean {
-    return !!config.rayApiKey || (!!config.plaidClientId && !!config.plaidSecret);
+    return !!config.plaidClientId && !!config.plaidSecret;
   },
   missingConfigMessage(): string {
-    return "Plaid credentials are not configured. Run 'ray setup' or use a Ray API key for managed Plaid.";
+    return "Plaid credentials are not configured. Run 'ray setup' to add your Plaid client id and secret.";
   },
   async link(): Promise<void> {
     const open = (await import("open")).default;

@@ -3,7 +3,7 @@ import { execSync } from "child_process";
 import { platform, homedir } from "os";
 import { resolve } from "path";
 import chalk from "chalk";
-import { config, getConfigPath, isConfigured, useManaged } from "../config.js";
+import { config, getConfigPath, isConfigured, isLegacyManagedConfig } from "../config.js";
 import { padColumns, colors } from "./format.js";
 
 interface Check {
@@ -61,15 +61,14 @@ export async function runDoctor(): Promise<void> {
   }
 
   // ── Auth ──
-  if (!isConfigured()) {
-    checks.push({ label: "Authentication", status: "fail", detail: `No API key. Run ${chalk.bold("ray setup")}` });
-  } else if (useManaged()) {
-    const valid = config.rayApiKey.startsWith("ray_");
+  if (isLegacyManagedConfig()) {
     checks.push({
       label: "Authentication",
-      status: valid ? "ok" : "warn",
-      detail: valid ? "Ray managed (ray_***)" : "Key doesn't start with ray_ — may be invalid",
+      status: "fail",
+      detail: `Hosted Ray was retired. Run ${chalk.bold("ray setup")} with your own keys`,
     });
+  } else if (!isConfigured()) {
+    checks.push({ label: "Authentication", status: "fail", detail: `No API key. Run ${chalk.bold("ray setup")}` });
   } else if (config.providerType === "openai-compatible") {
     let detail = `OpenAI-compatible (${config.openaiCompatibleBaseURL || "no base URL"})`;
     let status: Check["status"] = "ok";
@@ -89,7 +88,7 @@ export async function runDoctor(): Promise<void> {
     }
     checks.push({ label: "Authentication", status, detail });
   } else {
-    checks.push({ label: "Authentication", status: "ok", detail: "Self-hosted (Anthropic key)" });
+    checks.push({ label: "Authentication", status: "ok", detail: "Anthropic key" });
   }
 
   // ── Provider ──
@@ -156,18 +155,14 @@ export async function runDoctor(): Promise<void> {
   }
 
   // ── Plaid ──
-  if (useManaged()) {
-    checks.push({ label: "Banking (Plaid)", status: "ok", detail: "Via Ray managed proxy" });
-  } else if (config.plaidClientId && config.plaidSecret) {
-    checks.push({ label: "Banking (Plaid)", status: "ok", detail: `Self-hosted (${config.plaidEnv})` });
+  if (config.plaidClientId && config.plaidSecret) {
+    checks.push({ label: "Banking (Plaid)", status: "ok", detail: `Configured (${config.plaidEnv})` });
   } else {
     checks.push({ label: "Banking (Plaid)", status: "warn", detail: `Not configured. Run ${chalk.bold("ray link")}` });
   }
 
-  if (useManaged()) {
-    checks.push({ label: "Banking (Bridge)", status: "warn", detail: "Unavailable in managed mode" });
-  } else if (config.bridgeClientId && config.bridgeClientSecret) {
-    checks.push({ label: "Banking (Bridge)", status: "ok", detail: "Self-hosted (BYOK)" });
+  if (config.bridgeClientId && config.bridgeClientSecret) {
+    checks.push({ label: "Banking (Bridge)", status: "ok", detail: "Configured" });
   } else {
     checks.push({ label: "Banking (Bridge)", status: "warn", detail: `Optional. Add via ${chalk.bold("ray setup")}` });
   }
