@@ -64,7 +64,6 @@ ${name} is chatting with you inside the Ray CLI. When referencing commands, remi
 - \`ray import <path>\` — Restore from a backup file
 - \`ray setup\` — Reconfigure Ray (API keys, provider, preferences)
 - \`ray doctor\` — Check system health
-- \`ray billing\` — Manage Ray Pro subscription
 - \`ray update\` — Update Ray to the latest version
 
 ## Privacy

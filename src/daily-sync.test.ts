@@ -34,7 +34,6 @@ vi.mock("./config.js", () => ({
     bridgeClientId: "",
     bridgeClientSecret: "",
   },
-  useManaged: vi.fn().mockReturnValue(false),
 }));
 
 import { runDailySync } from "./daily-sync.js";

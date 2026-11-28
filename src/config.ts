@@ -5,6 +5,7 @@ import { homedir } from "os";
 
 export interface RayConfig {
   anthropicKey: string;
+  /** Legacy: key for the retired hosted service. Only used to detect configs that need migrating. */
   rayApiKey: string;
   model: string;
   providerType: "anthropic" | "openai-compatible";
@@ -30,22 +31,25 @@ export interface RayConfig {
   plaidCountries: string[]; // ISO country codes for Plaid Link (e.g. ["US", "GB"])
 }
 
-export const RAY_PROXY_BASE = "https://api.rayfinance.app/v1";
-
-export function useManaged(): boolean {
-  return !!config.rayApiKey;
-}
-
 export function hasPlaidByokConfig(): boolean {
-  return !useManaged() && !!config.plaidClientId && !!config.plaidSecret;
+  return !!config.plaidClientId && !!config.plaidSecret;
 }
 
 export function hasBridgeByokConfig(): boolean {
-  return !useManaged() && !!config.bridgeClientId && !!config.bridgeClientSecret;
+  return !!config.bridgeClientId && !!config.bridgeClientSecret;
 }
 
 export function canLinkAnyProvider(): boolean {
-  return useManaged() || hasPlaidByokConfig() || hasBridgeByokConfig();
+  return hasPlaidByokConfig() || hasBridgeByokConfig();
+}
+
+/**
+ * True when the config only has a key for the retired hosted service (Ray Pro)
+ * and no bring-your-own AI credentials, so nothing will work until the user
+ * runs `ray setup` with their own keys.
+ */
+export function isLegacyManagedConfig(): boolean {
+  return !!config.rayApiKey && !isConfigured();
 }
 
 const RAY_DIR = resolve(homedir(), ".ray");
@@ -109,7 +113,7 @@ function buildConfig(): RayConfig {
 export const config = buildConfig();
 
 export function isConfigured(): boolean {
-  return !!config.anthropicKey || !!config.rayApiKey || !!config.openaiCompatibleKey;
+  return !!config.anthropicKey || !!config.openaiCompatibleKey;
 }
 
 export function saveConfig(partial: Partial<RayConfig>): void {

@@ -444,7 +444,7 @@ export function createBridgeProvider(clientFactory: () => BridgeClient = () => n
     key: "bridge",
     displayName: "Bridge",
     isConfigured(): boolean {
-      return !!config.bridgeClientId && !!config.bridgeClientSecret && !config.rayApiKey;
+      return !!config.bridgeClientId && !!config.bridgeClientSecret;
     },
     missingConfigMessage(): string {
       return "Bridge credentials are not configured. Run 'ray setup' to add your Bridge client id and secret.";

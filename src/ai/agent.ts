@@ -1,5 +1,5 @@
 import type Database from "libsql";
-import { config, useManaged } from "../config.js";
+import { config } from "../config.js";
 import { buildSystemPrompt } from "./system-prompt.js";
 import { toolDefinitions, executeTool } from "./tools.js";
 import { getConversationHistory, saveMessage } from "./memory.js";
@@ -172,9 +172,6 @@ export async function handleMessage(
       throw new AbortedError();
     }
     if (error.status === 403) {
-      if (useManaged()) {
-        return "Your API key was rejected. This usually means your subscription is inactive. Run `ray billing` to check your payment status, or `ray setup` to reconfigure.";
-      }
       return "Your API key was rejected (403 Forbidden). Run `ray setup` to reconfigure your credentials.";
     }
     if (error.status === 401) {
