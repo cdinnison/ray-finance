@@ -74,7 +74,7 @@ export const comparisons: ComparisonPage[] = [
       { feature: "Bank sync", ray: "Yes (Plaid)", competitor: "Yes (was Plaid/Yodlee)" },
       { feature: "Data storage", ray: "Local only (encrypted)", competitor: "Cloud (Intuit servers)" },
       { feature: "Open source", ray: "Yes (MIT)", competitor: "No" },
-      { feature: "Pricing", ray: "$0 self-hosted / $10/mo managed", competitor: "Free (ad-supported) — discontinued" },
+      { feature: "Pricing", ray: "$0 (free and open source)", competitor: "Free (ad-supported) — discontinued" },
       { feature: "Privacy", ray: "No cloud storage, PII-masked AI calls", competitor: "Data stored on Intuit servers, ads based on financial data" },
       { feature: "Mobile app", ray: "No (CLI-based)", competitor: "Yes (was polished iOS/Android)" },
       { feature: "Budgeting", ray: "AI-assisted budget tracking", competitor: "Category-based budget limits" },
@@ -123,7 +123,7 @@ export const comparisons: ComparisonPage[] = [
       {
         title: "Significantly cheaper",
         description:
-          "YNAB costs $14.99/month. Ray is free to self-host, or $10/month for the managed option. Either way, you save money.",
+          "YNAB costs $14.99/month. Ray is free and open source: you bring your own keys and pay only your AI provider, typically $1–3/month. That is a big saving.",
       },
       {
         title: "Beyond budgeting",
@@ -141,7 +141,7 @@ export const comparisons: ComparisonPage[] = [
       { feature: "Bank sync", ray: "Yes (Plaid)", competitor: "Yes (direct import + manual)" },
       { feature: "Data storage", ray: "Local only (encrypted)", competitor: "Cloud (YNAB servers)" },
       { feature: "Open source", ray: "Yes (MIT)", competitor: "No" },
-      { feature: "Pricing", ray: "$0 self-hosted / $10/mo managed", competitor: "$14.99/mo or $99/yr" },
+      { feature: "Pricing", ray: "$0 (free and open source)", competitor: "$14.99/mo or $99/yr" },
       { feature: "Privacy", ray: "No cloud storage, PII-masked AI calls", competitor: "Data stored on YNAB servers" },
       { feature: "Mobile app", ray: "No (CLI-based)", competitor: "Yes (excellent iOS/Android)" },
       { feature: "Budgeting", ray: "AI-assisted budget tracking", competitor: "Best-in-class envelope budgeting" },
@@ -200,7 +200,7 @@ export const comparisons: ComparisonPage[] = [
       {
         title: "Free self-hosted option",
         description:
-          "Copilot costs $13/mo with no free tier. Ray is completely free to self-host, or $10/mo managed — still cheaper than Copilot.",
+          "Copilot costs $13/mo with no free tier. Ray is free and open source: you bring your own keys and pay only your AI provider, typically $1–3/month.",
       },
     ],
     comparisonTable: [
@@ -208,7 +208,7 @@ export const comparisons: ComparisonPage[] = [
       { feature: "Bank sync", ray: "Yes (Plaid)", competitor: "Yes (Plaid)" },
       { feature: "Data storage", ray: "Local only (encrypted)", competitor: "Cloud (Copilot servers)" },
       { feature: "Open source", ray: "Yes (MIT)", competitor: "No" },
-      { feature: "Pricing", ray: "$0 self-hosted / $10/mo managed", competitor: "$13/mo" },
+      { feature: "Pricing", ray: "$0 (free and open source)", competitor: "$13/mo" },
       { feature: "Privacy", ray: "No cloud storage, PII-masked AI calls", competitor: "Data synced to Copilot servers" },
       { feature: "Mobile app", ray: "No (CLI-based)", competitor: "Yes (excellent iOS app)" },
       { feature: "Budgeting", ray: "AI-assisted budget tracking", competitor: "Smart spending limits" },
@@ -262,7 +262,7 @@ export const comparisons: ComparisonPage[] = [
       {
         title: "Free or cheaper",
         description:
-          "Monarch is $14.99/mo with no free option. Ray is free to self-host, or $10/mo for the managed setup — same price but with AI included.",
+          "Monarch is $14.99/mo with no free option. Ray is free and open source: you bring your own keys and pay only your AI provider, typically $1–3/month.",
       },
       {
         title: "Open source transparency",
@@ -275,7 +275,7 @@ export const comparisons: ComparisonPage[] = [
       { feature: "Bank sync", ray: "Yes (Plaid)", competitor: "Yes (Plaid/MX)" },
       { feature: "Data storage", ray: "Local only (encrypted)", competitor: "Cloud (Monarch servers)" },
       { feature: "Open source", ray: "Yes (MIT)", competitor: "No" },
-      { feature: "Pricing", ray: "$0 self-hosted / $10/mo managed", competitor: "$14.99/mo or $99.99/yr" },
+      { feature: "Pricing", ray: "$0 (free and open source)", competitor: "$14.99/mo or $99.99/yr" },
       { feature: "Privacy", ray: "No cloud storage, PII-masked AI calls", competitor: "Data stored on Monarch servers" },
       { feature: "Mobile app", ray: "No (CLI-based)", competitor: "Yes (iOS/Android + web)" },
       { feature: "Budgeting", ray: "AI-assisted budget tracking", competitor: "Category budgets with rollover" },
@@ -342,7 +342,7 @@ export const comparisons: ComparisonPage[] = [
       { feature: "Bank sync", ray: "Yes (Plaid, automatic)", competitor: "Manual or Tiller ($79/yr)" },
       { feature: "Data storage", ray: "Local encrypted database", competitor: "Local file or Google cloud" },
       { feature: "Open source", ray: "Yes (MIT)", competitor: "Your own formulas" },
-      { feature: "Pricing", ray: "$0 self-hosted / $10/mo managed", competitor: "Free to $79/yr (with Tiller)" },
+      { feature: "Pricing", ray: "$0 (free and open source)", competitor: "Free to $79/yr (with Tiller)" },
       { feature: "Privacy", ray: "No cloud storage, PII-masked AI calls", competitor: "Depends (Google Sheets = cloud)" },
       { feature: "Mobile app", ray: "No (CLI-based)", competitor: "Yes (Google Sheets mobile)" },
       { feature: "Budgeting", ray: "AI-assisted budget tracking", competitor: "Whatever you build" },
@@ -397,12 +397,12 @@ export const comparisons: ComparisonPage[] = [
       {
         title: "Can't be shut down on you",
         description:
-          "Mint disappeared overnight. Ray is open source and runs on your machine. Even if the managed service stopped, you'd still have the software and your data.",
+          "Mint disappeared overnight. Ray is open source and runs on your machine. Because it is open source and runs locally, you keep the software and your data no matter what happens to any service.",
       },
       {
         title: "Free self-hosted option",
         description:
-          "Like Mint, Ray can be free. Self-host with your own API keys and pay nothing. Or use the managed option at $10/mo for instant setup.",
+          "Like Mint, Ray can be free. Self-host with your own API keys and pay nothing beyond your AI provider's usage.",
       },
     ],
     comparisonTable: [
@@ -410,7 +410,7 @@ export const comparisons: ComparisonPage[] = [
       { feature: "Bank sync", ray: "Yes (Plaid)", competitor: "Yes (was Plaid/Yodlee)" },
       { feature: "Data storage", ray: "Local only (encrypted)", competitor: "Cloud (Intuit servers)" },
       { feature: "Open source", ray: "Yes (MIT)", competitor: "No" },
-      { feature: "Pricing", ray: "$0 self-hosted / $10/mo managed", competitor: "Free (ad-supported) — discontinued" },
+      { feature: "Pricing", ray: "$0 (free and open source)", competitor: "Free (ad-supported) — discontinued" },
       { feature: "Privacy", ray: "No cloud storage, PII-masked AI calls", competitor: "Data monetized through ads" },
       { feature: "Mobile app", ray: "No (CLI-based)", competitor: "Yes (was polished iOS/Android)" },
       { feature: "Budgeting", ray: "AI-assisted budget tracking", competitor: "Category-based budgets" },
@@ -459,7 +459,7 @@ export const comparisons: ComparisonPage[] = [
       {
         title: "Save $180/year (or more)",
         description:
-          "YNAB costs up to $180/year. Ray is free to self-host, or $120/year for the managed option. That's real money for a budgeting tool.",
+          "YNAB costs up to $180/year. Ray is free and open source: you bring your own keys and pay only your AI provider, typically $1–3/month. That's real money saved on a budgeting tool.",
       },
       {
         title: "Goes beyond budgeting",
@@ -477,7 +477,7 @@ export const comparisons: ComparisonPage[] = [
       { feature: "Bank sync", ray: "Yes (Plaid)", competitor: "Yes (direct import + manual)" },
       { feature: "Data storage", ray: "Local only (encrypted)", competitor: "Cloud (YNAB servers)" },
       { feature: "Open source", ray: "Yes (MIT)", competitor: "No" },
-      { feature: "Pricing", ray: "$0 self-hosted / $10/mo managed", competitor: "$14.99/mo or $99/yr" },
+      { feature: "Pricing", ray: "$0 (free and open source)", competitor: "$14.99/mo or $99/yr" },
       { feature: "Privacy", ray: "No cloud storage, PII-masked AI calls", competitor: "Data stored on YNAB servers" },
       { feature: "Mobile app", ray: "No (CLI-based)", competitor: "Yes (excellent iOS/Android)" },
       { feature: "Budgeting", ray: "AI-assisted budget tracking", competitor: "Best-in-class envelope budgeting" },
@@ -487,9 +487,9 @@ export const comparisons: ComparisonPage[] = [
     verdict:
       "YNAB is a fantastic product for people who thrive with the envelope method. If manually assigning every dollar gives you a sense of control and you actually keep up with it, YNAB delivers real results. Plenty of people credit it with transforming their finances.\n\nBut plenty of people also bounce off YNAB. The learning curve is steep, the maintenance is constant, and at $14.99/month it's hard to justify if you're not using it religiously. If you've tried YNAB and found yourself falling behind on categorization, or if you just want advice rather than a system to manage, Ray is worth a look.\n\nRay won't make you assign every dollar to an envelope. Instead, it syncs your bank data automatically and gives you AI-powered answers to your financial questions. It's a completely different philosophy — less manual discipline, more intelligent automation. The honest caveat: Ray is a CLI tool without YNAB's polished mobile apps. But if you're comfortable in a terminal, you get more financial intelligence for less money.",
     relatedComparisons: ["ray-vs-ynab", "ray-vs-monarch", "ray-vs-spreadsheets"],
-    metaTitle: "Best YNAB Alternative (2025) — Ray: AI Financial Advisor for $0-$10/mo",
+    metaTitle: "Best YNAB Alternative (2025) — Ray: Free, Open-Source AI Financial Advisor",
     metaDescription:
-      "Looking for a YNAB alternative? Ray is an AI-powered financial advisor that costs $0-$10/mo. No envelope budgeting — just ask questions and get answers from your real data.",
+      "Looking for a YNAB alternative? Ray is a free, open-source AI-powered financial advisor. No envelope budgeting — just ask questions and get answers from your real data.",
   },
   {
     slug: "ray-vs-tiller",
@@ -545,7 +545,7 @@ export const comparisons: ComparisonPage[] = [
       { feature: "Bank sync", ray: "Yes (Plaid)", competitor: "Yes (Plaid into Sheets/Excel)" },
       { feature: "Data storage", ray: "Local only (encrypted)", competitor: "Google Sheets or Excel (cloud)" },
       { feature: "Open source", ray: "Yes (MIT)", competitor: "No" },
-      { feature: "Pricing", ray: "$0 free / $10/mo managed", competitor: "$79/year" },
+      { feature: "Pricing", ray: "$0 (free and open source)", competitor: "$79/year" },
       { feature: "Privacy", ray: "No cloud storage, PII-masked AI calls", competitor: "Data in Google/Microsoft cloud" },
       { feature: "Analysis", ray: "AI-powered — ask questions in plain English", competitor: "Manual — you build formulas and charts" },
       { feature: "Setup effort", ray: "Install and connect bank (~5 min)", competitor: "Set up templates, learn spreadsheet workflow" },

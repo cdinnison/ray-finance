@@ -24,10 +24,10 @@ export function Nav({ minimal }: { minimal?: boolean }) {
                 Privacy
               </a>
               <a
-                href="#pricing"
+                href="#self-host"
                 className="text-sm text-stone-500 transition-colors hover:text-stone-900"
               >
-                Pricing
+                Self-host
               </a>
             </>
           )}

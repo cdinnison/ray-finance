@@ -15,20 +15,12 @@ const jsonLd = {
   applicationSubCategory: "AI Financial Advisor",
   operatingSystem: "macOS, Linux, Windows",
   url: "https://rayfinance.app",
-  offers: [
-    {
-      "@type": "Offer",
-      price: "0",
-      priceCurrency: "USD",
-      description: "Self-hosted with your own API keys",
-    },
-    {
-      "@type": "Offer",
-      price: "10",
-      priceCurrency: "USD",
-      description: "Ray API Key — managed setup",
-    },
-  ],
+  offers: {
+    "@type": "Offer",
+    price: "0",
+    priceCurrency: "USD",
+    description: "Free and open source. Self-hosted with your own API keys",
+  },
   license: "https://opensource.org/licenses/MIT",
   featureList: [
     "AI-powered financial advice from real bank data",
@@ -69,7 +61,7 @@ const faqItems = [
   {
     question: "How much does Ray cost?",
     answer:
-      "Ray has two plans. The free plan is fully open source (MIT licensed) — you install it with npm, bring your own AI provider (Anthropic, OpenAI, Ollama, or any OpenAI-compatible endpoint) and your own Plaid credentials for bank access. You pay your provider directly for AI usage, which is typically $1–3/month. The tradeoff is setup: Plaid production access requires a business entity, isn't guaranteed, and takes 1–2 weeks if approved. Ray Pro is $10/month and includes everything — AI and bank connectivity are built in, so you just install and connect your accounts in minutes. Both plans are the same app with the same features, and both keep all your financial data local on your machine. The only difference is whether you manage your own API keys or let Ray handle it.",
+      "Nothing. Ray is free and fully open source (MIT licensed). You install it with npm and bring your own keys: an AI provider (Anthropic, OpenAI, Ollama, or any OpenAI-compatible endpoint) and your own Plaid or Bridge credentials for bank access. You pay your AI provider directly for usage, which is typically $1–3/month. The tradeoff is setup: Plaid production access takes 1–2 weeks if approved. The hosted version of Ray was retired on November 17, 2026, so self-hosting with your own keys is the only way to run Ray. Your financial data stays local on your machine either way.",
   },
   {
     question: "Which banks does Ray work with?",
@@ -117,7 +109,7 @@ export default function Home() {
       <Reveal><Features /></Reveal>
       <Reveal><Privacy /></Reveal>
       <Reveal><SupportedBanks /></Reveal>
-      <Reveal><Pricing /></Reveal>
+      <Reveal><SelfHost /></Reveal>
       <Reveal><FAQ /></Reveal>
       <CTA />
     </main>
@@ -652,126 +644,84 @@ function Feature({
   );
 }
 
-/* ─── Pricing ─── */
-function Pricing() {
+/* ─── Self-host ─── */
+function SelfHost() {
   return (
-    <section id="pricing" className="py-20 sm:py-28">
+    <section id="self-host" className="py-20 sm:py-28">
       <div className="mx-auto max-w-2xl px-6">
         <p className="font-mono text-xs tracking-widest text-stone-400 uppercase">
-          Pricing
+          Self-host
         </p>
         <h2 className="mt-3 text-2xl font-bold tracking-tight text-stone-950 sm:text-3xl">
-          Free forever. Or skip the setup.
+          Free and open source. Bring your own keys.
         </h2>
         <p className="mt-4 text-base leading-relaxed text-stone-500">
-          Two ways to run Ray. Both keep your data local.
+          Ray runs on your machine with your own AI and banking credentials.
+          Your data stays local.
         </p>
 
-        <div className="mt-12 grid items-start gap-x-10 gap-y-14 sm:grid-cols-2">
-          {/* BYOK */}
-          <div className="border-t border-stone-200 pt-6">
-            <h3 className="text-base font-semibold text-stone-950">Bring Your Own Keys</h3>
-            <p className="mt-0.5 text-sm text-stone-500">Free and open source forever</p>
-            <p className="mt-5">
-              <span className="text-3xl font-bold tracking-tight text-stone-900">
-                $0
-              </span>
-              <span className="text-sm text-stone-500">/forever</span>
-            </p>
-            <ul className="mt-6 space-y-2 text-sm leading-relaxed text-stone-500">
-              <li>Open source, MIT licensed</li>
-              <li>Your own AI key (Anthropic, OpenAI, Ollama, etc.)</li>
-              <li>Your own Plaid (US/Canada) or Bridge (Europe) credentials</li>
-              <li>Full model selection</li>
-              <li>All features included</li>
-            </ul>
-            <CopyCommand
-              command="npm install -g ray-finance"
-              className="mt-7 text-sm text-stone-900 [&>span:first-child]:text-stone-400"
-            />
-            <a
-              href="https://github.com/cdinnison/ray-finance"
-              className="mt-3 block text-xs text-stone-400 underline decoration-stone-300 underline-offset-4 transition-colors hover:text-stone-600"
-            >
-              View source on GitHub
-            </a>
+        <div className="mt-12 border-t border-stone-200 pt-6">
+          <ul className="space-y-2 text-sm leading-relaxed text-stone-500">
+            <li>Open source, MIT licensed</li>
+            <li>Your own AI key (Anthropic, OpenAI, Ollama, etc.)</li>
+            <li>Your own Plaid (US/Canada) or Bridge (Europe) credentials</li>
+            <li>Full model selection</li>
+            <li>All features included</li>
+          </ul>
+          <CopyCommand
+            command="npm install -g ray-finance"
+            className="mt-7 text-sm text-stone-900 [&>span:first-child]:text-stone-400"
+          />
+          <a
+            href="https://github.com/cdinnison/ray-finance"
+            className="mt-3 block text-xs text-stone-400 underline decoration-stone-300 underline-offset-4 transition-colors hover:text-stone-600"
+          >
+            View source on GitHub
+          </a>
 
-            <details className="group mt-7">
-              <summary className="flex cursor-pointer items-center gap-1.5 text-xs text-stone-400 transition-colors select-none hover:text-stone-600">
-                <svg className="h-3 w-3 transition-transform group-open:rotate-90" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" /></svg>
-                Steps to self-host
-                <span className="font-mono text-[10px] text-stone-300 group-open:hidden">~2 weeks</span>
-              </summary>
-              <div className="mt-4 space-y-4 border-l border-stone-200 pl-4">
-                <SetupStep time="~5 min" href="/guides/get-anthropic-api-key">
-                  Get an AI API key (Anthropic, OpenAI, or run Ollama locally)
-                </SetupStep>
-                <SetupStep time="~5 min" href="/guides/get-plaid-credentials">
-                  Create Plaid developer account
-                </SetupStep>
-                <SetupStep time="1-2 weeks" href="/guides/get-plaid-credentials">
-                  Apply for Plaid production access
-                </SetupStep>
-                <SetupStep time="~5 min">
-                  Run <code className="rounded bg-stone-100 px-1 py-0.5">ray setup</code>, paste keys
-                </SetupStep>
-                <SetupStep time="~2 min">
-                  Run <code className="rounded bg-stone-100 px-1 py-0.5">ray link</code> to connect bank
-                </SetupStep>
-              </div>
-              <p className="mt-4 font-mono text-[11px] text-stone-400">
-                ~20 min of work + 1-2 week wait for Plaid approval
-              </p>
-            </details>
-          </div>
-
-          {/* Ray Pro */}
-          <div className="border-t border-stone-900 pt-6">
-            <div className="flex items-baseline justify-between gap-3">
-              <h3 className="text-base font-semibold text-stone-950">Ray Pro</h3>
-              <span className="font-mono text-[10px] tracking-widest text-stone-400 uppercase">
-                most popular
-              </span>
+          <details className="group mt-7" open>
+            <summary className="flex cursor-pointer items-center gap-1.5 text-xs text-stone-400 transition-colors select-none hover:text-stone-600">
+              <svg className="h-3 w-3 transition-transform group-open:rotate-90" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" /></svg>
+              Steps to self-host
+            </summary>
+            <div className="mt-4 space-y-4 border-l border-stone-200 pl-4">
+              <SetupStep time="~1 min" href="https://github.com/cdinnison/ray-finance#install">
+                Install Ray with npm
+              </SetupStep>
+              <SetupStep time="~5 min" href="/guides/get-anthropic-api-key">
+                Get an AI API key (Anthropic, OpenAI, or run Ollama locally)
+              </SetupStep>
+              <SetupStep time="~5 min" href="/guides/get-plaid-credentials">
+                Create a Plaid developer account (or Bridge in Europe)
+              </SetupStep>
+              <SetupStep time="1-2 weeks" href="/guides/get-plaid-credentials">
+                Apply for Plaid production access
+              </SetupStep>
+              <SetupStep time="~5 min" href="https://github.com/cdinnison/ray-finance#quick-start">
+                Run <code className="rounded bg-stone-100 px-1 py-0.5">ray setup</code>, paste keys
+              </SetupStep>
+              <SetupStep time="~2 min">
+                Run <code className="rounded bg-stone-100 px-1 py-0.5">ray link</code> to connect bank
+              </SetupStep>
             </div>
-            <p className="mt-0.5 text-sm text-stone-500">Just install and go</p>
-            <p className="mt-5">
-              <span className="text-3xl font-bold tracking-tight text-stone-900">
-                $10
-              </span>
-              <span className="text-sm text-stone-500">/month</span>
+            <p className="mt-4 font-mono text-[11px] text-stone-400">
+              ~20 min of work + 1-2 week wait for Plaid approval
             </p>
-            <ul className="mt-6 space-y-2 text-sm leading-relaxed text-stone-500">
-              <li>AI and bank connection included</li>
-              <li>Connect your accounts in seconds</li>
-              <li>Your data stays on your machine</li>
-              <li>All features, no limits</li>
-              <li>Cancel anytime</li>
-            </ul>
-            <CopyCommand
-              command="npm install -g ray-finance"
-              className="mt-7 inline-block rounded-full bg-stone-900 px-5 py-2.5 text-sm text-white transition-colors hover:bg-stone-800 [&>span:first-child]:text-stone-500"
-            />
-
-            <details className="group mt-7">
-              <summary className="flex cursor-pointer items-center gap-1.5 text-xs text-stone-400 transition-colors select-none hover:text-stone-600">
-                <svg className="h-3 w-3 transition-transform group-open:rotate-90" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" /></svg>
-                Steps to sign up
-                <span className="font-mono text-[10px] text-stone-300 group-open:hidden">~5 min</span>
-              </summary>
-              <div className="mt-4 space-y-4 border-l border-stone-200 pl-4">
-                <SetupStep time="~2 min">
-                  Run <code className="rounded bg-stone-100 px-1 py-0.5">ray setup</code> to get your key
-                </SetupStep>
-                <SetupStep time="~1 min">
-                  Run <code className="rounded bg-stone-100 px-1 py-0.5">ray link</code> to connect bank
-                </SetupStep>
-              </div>
-              <p className="mt-4 font-mono text-[11px] text-stone-400">
-                Total: ~3 minutes
-              </p>
-            </details>
-          </div>
+            <p className="mt-2 font-mono text-[11px] text-stone-400">
+              Want to look around first? Run <code className="rounded bg-stone-100 px-1 py-0.5">ray demo</code> to try Ray with fake data.
+            </p>
+          </details>
         </div>
+
+        <p className="mt-10 text-xs leading-relaxed text-stone-400">
+          The hosted version of Ray was retired on November 17, 2026. Ray is
+          now free, open source, and bring-your-own-keys only. If you used the
+          hosted version, run{" "}
+          <code className="rounded bg-stone-100 px-1 py-0.5">npm install -g ray-finance@latest</code>{" "}
+          and{" "}
+          <code className="rounded bg-stone-100 px-1 py-0.5">ray setup</code> with
+          your own keys.
+        </p>
       </div>
     </section>
   );
@@ -866,10 +816,10 @@ function CTA() {
               View on GitHub
             </a>
             <a
-              href="#pricing"
+              href="#self-host"
               className="text-stone-500 underline decoration-stone-300 underline-offset-4 transition-colors hover:text-stone-900"
             >
-              Compare plans
+              Self-host guide
             </a>
           </div>
         </div>

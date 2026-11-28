@@ -160,7 +160,7 @@ function VsPage({ page }: { page: ComparisonPage }) {
               <p className="mt-2 text-sm leading-relaxed text-stone-600">
                 An open-source CLI that connects to your bank via Plaid and
                 gives AI-powered financial advice. Runs locally on your machine.
-                $0 self-hosted or $10/mo managed.
+                Free and open source: bring your own keys.
               </p>
             </div>
             <div className="rounded-xl border border-stone-200 bg-white p-6">
@@ -225,12 +225,6 @@ function VsPage({ page }: { page: ComparisonPage }) {
                 $0{" "}
                 <span className="text-sm font-normal text-stone-400">
                   self-hosted
-                </span>
-              </p>
-              <p className="text-lg font-bold text-stone-700">
-                $10
-                <span className="text-sm font-normal text-stone-400">
-                  /mo managed
                 </span>
               </p>
               <p className="mt-2 text-xs text-stone-400">

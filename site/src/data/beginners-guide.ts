@@ -76,19 +76,15 @@ export const beginnersGuide = {
       id: "setup",
       title: "Set up Ray",
       description:
-        "Now it's time to configure Ray with your real accounts. There are two paths — pick whichever feels right for you.",
+        "Now it's time to configure Ray with your real accounts. Ray is free and open source, so you use your own AI and bank credentials.",
       steps: [
         {
-          title: "Choose your path: Pro or Bring Your Own Keys",
-          body: "Ray Pro ($10/month) is the fastest way to get started — you don't need to create accounts with any AI provider or Plaid. Everything is handled for you. Your data still stays on your machine.\n\nBring Your Own Keys is completely free, but requires an AI provider (Anthropic, OpenAI, Ollama, or any OpenAI-compatible service) and Plaid credentials for bank connections. It takes a bit more setup, and Plaid production access can take 1–2 weeks to approve.\n\nPick one and follow the matching steps below.",
+          title: "Gather your keys",
+          body: "Ray is free and open source, so you bring your own credentials. You need two things before running setup:\n\n1. An AI provider — Ray supports Anthropic (Claude), OpenAI (GPT), Ollama (local models), and any OpenAI-compatible endpoint like DeepSeek or Groq. Pick whichever you prefer. For Anthropic or OpenAI, create an account and generate an API key. For Ollama, install it locally and pull a model that supports tool calling.\n\n2. Bank credentials — this connects to your bank. In the US or Canada, create a free account at dashboard.plaid.com, then apply for production access (takes 1–2 weeks). Important: Ray requires production credentials — sandbox or development keys will not work. Detailed steps are in our Plaid credentials guide. In Europe, you can use Bridge instead.",
         },
         {
-          title: "Path A: Ray Pro (quick setup)",
-          body: "Type `ray setup` and press Enter. When asked to choose a mode, select \"Ray Pro\". Enter your name, then Ray will open a Stripe checkout page in your browser. Complete the $10/month payment and you'll get a Ray API key automatically. Paste it into the terminal when prompted. That's it — skip ahead to \"Connect your bank.\"",
-        },
-        {
-          title: "Path B: Bring Your Own Keys (free)",
-          body: "You need two things before running setup:\n\n1. An AI provider — Ray supports Anthropic (Claude), OpenAI (GPT), Ollama (local models), and any OpenAI-compatible endpoint like DeepSeek or Groq. Pick whichever you prefer. For Anthropic or OpenAI, create an account and generate an API key. For Ollama, install it locally and pull a model that supports tool calling.\n\n2. Plaid production credentials — this connects to your bank. Create a free account at dashboard.plaid.com, then apply for production access (takes 1–2 weeks). Important: Ray requires production credentials — sandbox or development keys will not work. Detailed steps are in our Plaid credentials guide.\n\nOnce you have both, type `ray setup` and press Enter. Select \"Bring your own keys\", pick your AI provider, and paste in your credentials when prompted.",
+          title: "Run setup",
+          body: "Once you have your keys, type `ray setup` and press Enter. Enter your name, pick your AI provider, and paste in your credentials when prompted.",
         },
       ],
     },
